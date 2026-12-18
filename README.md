@@ -1,37 +1,47 @@
-# RPG-game
+# RPG Game
 
-Учебный проект для настройки рабочего окружения JavaScript: npm, Babel и ESLint.
+Учебный проект по дисциплине «Разработка на JavaScript» (домашние задания № 13 и 14).
+
+В проекте настроены npm, Babel, ESLint (Airbnb Base), Webpack и Jest. Персонажи и оружие разделены на ES-модули. Реализация игровой механики не входит в текущий этап.
 
 ## Установка
-
-Требуется Node.js и npm.
 
 ```bash
 npm install
 ```
 
-## Проверка стиля
+## Проверка
 
 ```bash
 npm run lint
+npm test
 ```
-
-Используется конфигурация Airbnb Base. Для совместимости с этим набором правил установлена версия ESLint 8.57.1 и файл `.eslintrc.cjs`.
 
 ## Сборка
 
 ```bash
 npm run build
+npm run build:dev
 ```
 
-Babel преобразует код из `src/` в `dist/`, используя `@babel/preset-env` и `core-js@3`. Папка `dist/` исключена из Git.
-
-## Проверка работы
+Для запуска собранной страницы:
 
 ```bash
-node -e "console.log(require('./'))"
+npm run build
+npm start
 ```
 
-Ожидаемый результат: массив из двух персонажей с положительным здоровьем — мечника и мага.
+Затем открыть http://localhost:8080.
 
-Исходный пример находится в `src/index.js`, а `index.js` — точка входа пакета.
+`src/index.html` — шаблон HTMLWebpackPlugin; JavaScript и CSS подключаются при сборке автоматически. Webpack использует `babel-loader`, `css-loader` и MiniCssExtractPlugin. Результат сборки помещается в `dist/` и не сохраняется в Git.
+
+## Структура
+
+- `src/index.js` — точка входа приложения.
+- `src/js/game.js` — запуск игры (`play`).
+- `src/js/characters/` — классы персонажей.
+- `src/js/weapons/` — классы оружия.
+- `src/css/style.css` — стили.
+- `tests/game.test.js` — проверки структуры классов.
+
+`package-lock.json` создается командой `npm install` и включается в репозиторий для воспроизводимой установки.

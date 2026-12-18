@@ -1,10 +1,7 @@
-const characters = [
-  { name: 'мечник', health: 10 },
-  { name: 'маг', health: 100 },
-  { name: 'маг', health: 0 },
-  { name: 'лучник', health: 0 },
-];
+import './css/style.css';
+import play from './js/game';
 
-const alive = characters.filter((item) => item.health > 0);
+const characters = play();
+const element = document.querySelector('#characters');
 
-module.exports = alive;
+element.textContent = `Игра запущена. Создано персонажей: ${characters.length}.`;
