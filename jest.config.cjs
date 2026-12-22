@@ -7,4 +7,10 @@ module.exports = {
       presets: [['@babel/preset-env', { targets: { node: 'current' } }]],
     }],
   },
+  collectCoverageFrom: ['src/js/**/*.js'],
+  coverageThreshold: {
+    global: {
+      lines: 70,
+    },
+  },
 };

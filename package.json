@@ -1,14 +1,14 @@
 {
   "name": "rpg-game",
   "version": "1.0.0",
-  "description": "Учебный проект RPG с настройкой npm, Babel и ESLint",
-  "main": "dist/bundle.js",
+  "description": "Итоговый проект RPG: персонажи, оружие и автоматические поединки",
   "scripts": {
     "build": "webpack --mode production",
     "build:dev": "webpack --mode development",
     "start": "http-server dist -p 8080 -c-1",
     "lint": "eslint src tests webpack.config.js jest.config.cjs",
-    "test": "jest --runInBand"
+    "test": "jest --runInBand",
+    "test:coverage": "jest --runInBand --coverage"
   },
   "repository": {
     "type": "git",
